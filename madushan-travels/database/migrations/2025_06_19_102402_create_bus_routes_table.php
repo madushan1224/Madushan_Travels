@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('bus_routes', function (Blueprint $table) {
+            $table->id();
+            $table->string('bus_number');
+            $table->string('route'); // e.g., "Colombo - Galle"
+            $table->string('departure_time');
+            $table->string('arrival_time');
+            $table->string('highway');
+            $table->string('frequency'); // e.g., "Everyday", "Mon, Wed, Fri"
+            $table->integer('total_seats');
+            $table->decimal('price_per_seat', 8, 2);
+            $table->boolean('active')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('bus_routes');
+    }
+};
